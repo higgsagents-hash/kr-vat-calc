@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-21",
+  "filingDeadline": "2027-01-25",
+  "waiverDeadline": "2026-12-31",
+  "simplifiedExemptionLimit": 48000000,
+  "simplifiedThreshold": 104000000,
+  "simplifiedPurchaseCreditRate": 0.005,
+  "cardCreditRate": 0.013,
+  "cardCreditAnnualCap": 10000000,
+  "industries": [
+    { "id": "retail_food", "label": "소매업 · 음식점업 (스마트스토어·쿠팡·카페·식당)", "vaRate": 0.15 },
+    { "id": "mfg_agri", "label": "제조업 · 농림어업 · 소화물 전문 운송업", "vaRate": 0.20 },
+    { "id": "lodging", "label": "숙박업 (호텔·민박·게스트하우스)", "vaRate": 0.25 },
+    { "id": "service_it", "label": "건설 · 운수/창고 · 정보통신(IT) · 기타 서비스업", "vaRate": 0.30 },
+    { "id": "pro_fin", "label": "금융/보험 관련 · 전문/과학/기술 서비스업", "vaRate": 0.40 }
+  ],
+  "disclaimer": "본 계산기는 국세청 부가가치세 안내 기준(2026년 2기 확정 · 2027년 1월 25일 신고)을 바탕으로 한 참고용 시뮬레이션입니다. 의제매입세액공제, 면세 매출 겸영, 비영업용 소형승용차 등 불공제 매입, 세금계산서 발급 간이과세자 예외, 전자신고세액공제(1만원) 및 실제 신고세액은 국세청 홈택스·세무사 기준을 확인해 주세요."
+}

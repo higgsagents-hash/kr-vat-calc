@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026년 2기 부가가치세 계산기 · 간이과세 vs 일반과세 비교 (2027.1.25 신고)</title>
+  <meta name="description" content="2027년 1월 25일 마감 2026년 2기 부가가치세 확정신고 예상 세액과 간이과세자 vs 일반과세자 유불리를 1초 만에 비교하세요. 업종별 부가가치율(15%~40%), 4,800만원 면제 판별, 1억 400만원 전환 경고, 12월 31일 간이과세 포기 마감 D-Day 포함.">
+  <meta property="og:title" content="2026년 2기 부가가치세 계산기 · 간이 vs 일반 비교">
+  <meta property="og:description" content="2027년 1월 부가세 얼마나 나올까? 업종별 부가가치율·매입세액·신용카드 발행세액공제 반영 자동 계산.">
+  <meta property="og:url" content="https://studyroom.im/vat">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://studyroom.im/vat">
+  <link rel="stylesheet" href="/vat/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2026년 2기 부가가치세 계산기 · 간이 vs 일반 비교",
+        "url": "https://studyroom.im/vat",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko-KR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2026년 2기 부가가치세 확정신고 마감일은 언제인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월 25일(월)까지 신고·납부해야 합니다. 개인 일반과세자는 2026년 7~12월분, 간이과세자는 2026년 1~12월 1년분, 법인사업자는 2026년 10~12월분을 신고합니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "간이과세자 납부의무 면제 기준은 얼마인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "1년간 공급대가(부가세 포함 매출) 합계액이 4,800만 원 미만이면 부가가치세 납부의무가 면제됩니다. 다만 낼 세금이 없어도 1월 25일까지 신고는 반드시 해야 합니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "간이과세자가 일반과세자로 조기 전환하려면 언제까지 신청하나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월 1일부터 일반과세자를 적용받으려면 2026년 12월 31일까지 관할 세무서에 간이과세 포기신고서를 제출해야 합니다. 초기 인테리어·설비 매입이 커서 부가세 환급이 유리한 경우에만 신중히 검토하세요." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-inner">
+      <div>
+        <h1>2026년 2기 부가가치세 계산기</h1>
+        <p class="subtitle">일반과세자 vs 간이과세자 예상 세액·환급액과 1월 25일 확정신고 기준을 바로 비교합니다</p>
+      </div>
+      <div class="top-badges">
+        <span id="deadlineBadge" class="badge badge-alert">확정신고 2027.1.25</span>
+        <a href="/seller" class="btn-ghost">셀러 마진</a>
+        <a href="/pay" class="btn-ghost">알바 인건비</a>
+        <a href="https://studyroom.im/" class="btn-ghost">홈</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="ddayStrip" class="dday-strip">📅 간이과세 포기 마감(12/31) · 부가세 확정신고(1/25)</div>
+
+    <section class="grid-main">
+      <!-- 입력 -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1. 매출 · 매입 조건 입력</h2>
+          <div class="btn-group">
+            <button type="button" class="btn-secondary" data-preset="solo">면제(3,800만)</button>
+            <button type="button" class="btn-secondary" data-preset="seller">셀러(9,600만)</button>
+            <button type="button" class="btn-secondary" data-preset="startup">창업환급</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="businessType">사업자 구분</label>
+            <select id="businessType" class="select">
+              <option value="individual">개인사업자 (일반·간이 비교)</option>
+              <option value="corp">법인사업자 (일반과세 전용)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="periodMode">입력 기간 기준</label>
+            <select id="periodMode" class="select">
+              <option value="annual">1년분 (간이과세 신고 기준)</option>
+              <option value="half">6개월분 (개인 일반 2기 기준)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="industry">업종 (간이과세 부가가치율)</label>
+          <select id="industry" class="select"></select>
+        </div>
+
+        <div class="field">
+          <label for="grossSales">총 매출액 / 공급대가 (VAT 포함, 원)</label>
+          <input id="grossSales" type="number" class="input num-input" min="0" step="100000" value="96000000">
+        </div>
+
+        <div class="field">
+          <label for="cardCashSales" class="label-inline">
+            <span>신용카드·현금영수증 매출액 (원)</span>
+            <button type="button" id="syncCardBtn" class="mini-btn">총 매출과 동일</button>
+          </label>
+          <input id="cardCashSales" type="number" class="input num-input" min="0" step="100000" value="92000000">
+          <p class="hint">※ 개인사업자는 카드·현금영수증 발행금액의 1.3% (연 1,000만원 한도) 세액공제</p>
+        </div>
+
+        <div class="field">
+          <label for="eligiblePurchases">적격증빙 매입액 (세금계산서·사업용카드, VAT 포함 원)</label>
+          <input id="eligiblePurchases" type="number" class="input num-input" min="0" step="100000" value="60000000">
+          <p class="hint">※ 인건비(급여)·간이영수증·비영업용 소형승용차 등 불공제 항목 제외</p>
+        </div>
+
+        <div class="field">
+          <label for="prepaidTax">예정고지 · 기납부 세액 차감 (원)</label>
+          <input id="prepaidTax" type="number" class="input num-input" min="0" step="10000" value="0">
+        </div>
+      </div>
+
+      <!-- 결과 -->
+      <div class="results-col">
+        <div id="winnerBanner" class="winner-banner">계산 중…</div>
+
+        <div class="compare-grid">
+          <article id="cardGeneral" class="card channel-card">
+            <div class="channel-head">
+              <span class="channel-tag tag-gen">일반과세자</span>
+              <span id="genRatePill" class="pill">—</span>
+            </div>
+            <div class="big-profit-row">
+              <span id="genFinalLabel" class="muted small">예상 납부세액</span>
+              <strong id="genFinal" class="big-num">0원</strong>
+            </div>
+            <div class="metric-list" id="genBreakdown"></div>
+          </article>
+
+          <article id="cardSimp" class="card channel-card">
+            <div class="channel-head">
+              <span class="channel-tag tag-simp">간이과세자</span>
+              <span id="simpRatePill" class="pill">—</span>
+            </div>
+            <div class="big-profit-row">
+              <span class="muted small">예상 납부세액</span>
+              <strong id="simpFinal" class="big-num">0원</strong>
+            </div>
+            <div class="metric-list" id="simpBreakdown"></div>
+            <div id="simpAlerts" class="alerts-col"></div>
+          </article>
+        </div>
+
+        <!-- 크로스셀 (실제 크티 상품 2종 직결) -->
+        <div class="card cta-pack-card">
+          <div class="cta-pack-copy">
+            <span class="cta-badge">부가세 신고 전 필수 정리 템플릿</span>
+            <h2>매입·수수료·인건비 증빙을 엑셀 하나로 미리 정리하세요</h2>
+            <p class="cta-desc">온라인 셀러는 <strong>스마트스토어·쿠팡 마진관리표 2026</strong>, 직원 있는 매장 사장님은 <strong>2026·2027 알바 급여대장 통합팩</strong>으로 연말 비용을 한 번에 집계할 수 있습니다. (각 9,900원 · 크티 즉시 다운로드)</p>
+          </div>
+          <div class="cta-btns">
+            <a href="https://ctee.kr/item/store/132170" target="_blank" rel="noopener noreferrer" class="btn-cta">셀러 마진관리표 →</a>
+            <a href="https://ctee.kr/item/store/132933" target="_blank" rel="noopener noreferrer" class="btn-cta btn-cta-alt">알바 급여대장 팩 →</a>
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <h2>2026년 2기 확정신고 일정 · 업종별 부가가치율</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>업종</th><th class="num">부가가치율</th><th class="num">매출 대비 실효(공제 전)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>소매업 · 음식점업 (스마트스토어·카페·식당)</td><td class="num">15%</td><td class="num">1.5%</td></tr>
+                <tr><td>제조업 · 농림어업 · 소화물 전문 운송업</td><td class="num">20%</td><td class="num">2.0%</td></tr>
+                <tr><td>숙박업 (호텔·민박·게스트하우스)</td><td class="num">25%</td><td class="num">2.5%</td></tr>
+                <tr><td>건설 · 운수/창고 · 정보통신(IT) · 기타 서비스업</td><td class="num">30%</td><td class="num">3.0%</td></tr>
+                <tr><td>금융/보험 관련 · 전문/과학/기술 서비스업</td><td class="num">40%</td><td class="num">4.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="disclaimerText" class="hint"></p>
+        </div>
+
+        <div class="card info-card">
+          <h2>자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>2026년 2기 부가세 확정신고 마감일은 언제인가요?</summary>
+              <p><strong>2027년 1월 25일(월)</strong>까지입니다. 개인 일반과세자는 2026년 7~12월분, 간이과세자는 2026년 1~12월 1년분, 법인은 10~12월분을 신고·납부합니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>간이과세자 연 매출 4,800만원 미만이면 신고도 안 하나요?</summary>
+              <p>아닙니다. 납부의무는 면제되어 낼 세금이 0원이지만, <strong>신고서 제출은 필수</strong>입니다. 미신고 시 무신고 가산세나 불이익이 생길 수 있습니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>간이과세 포기(일반과세 조기 전환)는 언제 유리한가요?</summary>
+              <p>초기 창업으로 인테리어·장비·재고 매입이 매출보다 훨씬 커서 <strong>10% 매입세액 환급</strong>이 클 때만 검토하세요. 2027년 1월 1일부터 적용하려면 <strong>2026년 12월 31일까지</strong> 포기신고를 마쳐야 하며, 포기 후 3년간 간이과세로 돌아갈 수 없습니다.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>studyroom.im/vat · 회원가입·설치 없는 무료 부가가치세 계산기</span>
+      <span class="muted">
+        <a href="/seller" class="footer-link">셀러 마진</a> ·
+        <a href="/pay" class="footer-link">알바 인건비</a> ·
+        <a href="https://ctee.kr/place/higgs" target="_blank" rel="noopener noreferrer" class="footer-link">크티 스토어</a> ·
+        입력값은 내 기기에서만 계산됩니다
+      </span>
+    </div>
+  </footer>
+
+  <script src="/vat/app.js" defer></script>
+</body>
+</html>
