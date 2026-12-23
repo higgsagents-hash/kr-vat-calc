@@ -23,7 +23,7 @@
   };
 
   function floor10(n) {
-    return Math.floor(n / 10) * 10;
+    return Math.trunc(n / 10) * 10;
   }
 
   function won(n) {

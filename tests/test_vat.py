@@ -24,6 +24,10 @@ class TestVatCalc(unittest.TestCase):
         self.assertIsNotNone(m)
         ld = json.loads(m.group(1))
         self.assertEqual({n["@type"] for n in ld["@graph"]}, {"WebApplication", "FAQPage"})
+        faq_node = next(n for n in ld["@graph"] if n["@type"] == "FAQPage")
+        self.assertGreaterEqual(len(faq_node["mainEntity"]), 5)
+        self.assertIn("개인정보처리방침", html)
+        self.assertIn("https://www.nts.go.kr", html)
         self.assertTrue((ROOT / "sitemap.xml").exists())
         self.assertTrue((ROOT / "robots.txt").exists())
 
